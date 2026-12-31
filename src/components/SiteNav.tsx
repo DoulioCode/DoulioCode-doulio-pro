@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 import { Wordmark } from "@/components/Wordmark";
 import { GetProLink } from "@/components/GetProLink";
 import { PRIMARY_BUTTON_SMALL } from "@/components/styles";
 import { SIGN_IN_URL } from "@/config/pro";
 import { BOOK_DEMO_URL, NAV_LINKS, SITE_URL, type NavChild } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
+import doulioOsIcon from "../../public/brand/app-doulio-os.png";
+import doulaCareIcon from "../../public/brand/app-doulio.png";
+import doulioProIcon from "../../public/brand/app-doulio-pro.png";
 
 const FOCUS =
   "focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-deep focus-visible:ring-offset-2";
@@ -15,14 +19,31 @@ const MOBILE_LINK =
   "block rounded-xl px-2 py-2.5 text-ink-soft transition hover:bg-mint/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-deep";
 const DEMO_BUTTON = `whitespace-nowrap rounded-full bg-teal px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-dark ${FOCUS}`;
 
-const ICON_TILES: Record<NavChild["icon"], string> = {
-  platform: "bg-teal",
-  pro: "bg-pro-pink",
+type AppIcon = "os" | "doula-care" | "pro";
+type LineIcon = Exclude<NavChild["icon"], AppIcon>;
+
+/** The apps' own store icons. */
+const APP_ICONS: Record<AppIcon, StaticImageData> = {
+  os: doulioOsIcon,
+  "doula-care": doulaCareIcon,
+  pro: doulioProIcon,
+};
+
+const ICON_TILES: Record<LineIcon, string> = {
   trainings: "bg-teal-dark",
   upcoming: "bg-accent",
 };
 
+function isAppIcon(icon: NavChild["icon"]): icon is AppIcon {
+  return icon in APP_ICONS;
+}
+
 function MenuIcon({ icon }: { icon: NavChild["icon"] }) {
+  if (isAppIcon(icon)) {
+    return (
+      <Image src={APP_ICONS[icon]} alt="" sizes="44px" className="h-11 w-11 shrink-0 rounded-xl" />
+    );
+  }
   return (
     <span
       aria-hidden="true"
@@ -37,22 +58,6 @@ function MenuIcon({ icon }: { icon: NavChild["icon"] }) {
         strokeLinejoin="round"
         className="h-6 w-6"
       >
-        {icon === "platform" && (
-          <>
-            <circle cx="12" cy="9" r="2.5" />
-            <path d="M7.5 18a4.5 4.5 0 0 1 9 0" />
-            <circle cx="5.5" cy="8" r="2" />
-            <path d="M2.5 15.5a3.5 3.5 0 0 1 4-3" />
-            <circle cx="18.5" cy="8" r="2" />
-            <path d="M21.5 15.5a3.5 3.5 0 0 0-4-3" />
-          </>
-        )}
-        {icon === "pro" && (
-          <>
-            <path d="M10 4l1.8 4.7L16.5 10.5l-4.7 1.8L10 17l-1.8-4.7L3.5 10.5l4.7-1.8z" />
-            <path d="M18 3v4M16 5h4M18.5 15.5v3M17 17h3" />
-          </>
-        )}
         {icon === "trainings" && (
           <>
             <path d="M2.5 9.5L12 5l9.5 4.5L12 14z" />

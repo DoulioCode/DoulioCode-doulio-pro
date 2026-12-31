@@ -21,7 +21,10 @@ npm run build
 - Look: warm grounds (`warm`, `warm-sand`), deep-teal text (`ink`) and pastel tiles, in
   `tailwind.config.ts`; shared type and button styles in `src/components/styles.ts`. The nav
   mirrors the doulio.org menu (`NAV_LINKS` in `src/config/site.ts`, plus Log in and
-  Book a Demo) and adds "Get Doulio PRO".
+  Book a Demo) and adds "Get Doulio PRO". Its Platform menu shows the three apps with their store
+  icons (`public/brand/app-*.png`). "Doulio: Doula Care" links to `/doula-care`
+  (`app/doula-care/route.ts`), which opens Google Play on Android and the App Store elsewhere; the
+  Framer menu on doulio.org uses the same address.
 - Pricing: one card with a monthly/yearly switch (`pricing_period_selected`), and the
   "PRO pays for itself" calculator beside it. The calculator (`src/config/payoff.ts`) only
   divides the amount the visitor enters by the PRO prices; `PAYOFF_DEFAULT_RATE` is where the
